@@ -1,0 +1,350 @@
+
+.h5-root {
+  font-family: 'Nunito Sans', sans-serif;
+  background: #faf8f3;
+  color: #1a1a1a;
+  overflow-x: hidden;
+}
+
+.h5-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 80px;
+  background: #faf8f3;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.h5-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #1a1a1a;
+  letter-spacing: 3px;
+}
+.h5-logo em { font-style: italic; color: #8b6914; }
+.h5-nav-links {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex;
+  gap: 40px;
+}
+.h5-nav-links a {
+  color: #666;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.h5-nav-links a:hover { color: #8b6914; }
+.h5-reserve-btn {
+  background: #1a1a1a;
+  color: #faf8f3;
+  border: none;
+  padding: 12px 28px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.h5-reserve-btn:hover { background: #8b6914; }
+
+/* HERO */
+.h5-hero {
+  min-height: 95vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+.h5-hero-left {
+  padding: 100px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.h5-hero-line {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.h5-hero-line::before, .h5-hero-line::after {
+  content: '';
+  height: 1px;
+  background: #8b6914;
+  flex: 1;
+}
+.h5-hero-line span {
+  color: #8b6914;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.h5-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 76px;
+  font-weight: 300;
+  line-height: 1.1;
+  margin: 0 0 24px;
+  color: #1a1a1a;
+}
+.h5-hero h1 em {
+  font-style: italic;
+  color: #8b6914;
+}
+.h5-hero p {
+  color: #888;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  font-weight: 300;
+  max-width: 380px;
+}
+.h5-hero-btns { display: flex; gap: 16px; align-items: center; }
+.h5-btn-dark {
+  background: #1a1a1a;
+  color: #faf8f3;
+  border: none;
+  padding: 16px 36px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.h5-btn-dark:hover { background: #8b6914; }
+.h5-btn-ghost {
+  background: transparent;
+  color: #1a1a1a;
+  border: 1px solid rgba(0,0,0,0.2);
+  padding: 16px 36px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.h5-btn-ghost:hover { border-color: #8b6914; color: #8b6914; }
+.h5-hero-right {
+  background: #f0ebe0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.h5-hero-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(45deg, rgba(139,105,20,0.05) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(139,105,20,0.05) 25%, transparent 25%);
+  background-size: 60px 60px;
+}
+.h5-hero-img {
+  font-size: 180px;
+  z-index: 1;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));
+}
+.h5-hero-badge {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  background: #fff;
+  padding: 20px 28px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+.h5-badge-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: #8b6914;
+  line-height: 1;
+}
+.h5-badge-text { font-size: 12px; color: #888; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+\.h5-features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(0,0,0,0.06);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.h5-feature {
+  padding: 48px 40px;
+  text-align: center;
+  border-right: 1px solid rgba(0,0,0,0.06);
+}
+.h5-feature:last-child { border-right: none; }
+.h5-feature-icon { font-size: 36px; margin-bottom: 16px; display: block; }
+.h5-feature h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: #1a1a1a;
+}
+.h5-feature p { font-size: 13px; color: #888; line-height: 1.6; margin: 0; }
+
+/* MENU */
+.h5-menu { padding: 120px 80px; }
+.h5-menu-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; }
+.h5-menu-header-left {}
+.h5-divider {
+  width: 48px;
+  height: 1px;
+  background: #8b6914;
+  margin-bottom: 16px;
+}
+.h5-menu-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 300;
+  margin: 0;
+  color: #1a1a1a;
+}
+.h5-menu-header h2 em { font-style: italic; color: #8b6914; }
+.h5-see-all {
+  background: none;
+  border: 1px solid rgba(0,0,0,0.2);
+  color: #1a1a1a;
+  padding: 10px 24px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.h5-see-all:hover { border-color: #8b6914; color: #8b6914; }
+.h5-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.h5-dish-card {
+  background: #fff;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+.h5-dish-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.1); transform: translateY(-4px); }
+.h5-dish-img {
+  height: 240px;
+  background: linear-gradient(135deg, #f5f0e8, #ede5d0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+  overflow: hidden;
+  transition: transform 0.4s;
+}
+.h5-dish-card:hover .h5-dish-img { transform: scale(1.05); }
+.h5-dish-info { padding: 28px; }
+.h5-dish-category { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #8b6914; margin-bottom: 8px; }
+.h5-dish-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: #1a1a1a;
+}
+.h5-dish-info p { font-size: 13px; color: #888; line-height: 1.6; margin: 0 0 20px; font-weight: 300; }
+.h5-dish-footer { display: flex; justify-content: space-between; align-items: center; }
+.h5-dish-price { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: #1a1a1a; }
+.h5-order-btn {
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.h5-order-btn:hover { background: #8b6914; }
+
+/* TESTIMONIALS */
+.h5-testimonials {
+  background: #1a1a1a;
+  padding: 120px 80px;
+  color: #fff;
+}
+.h5-testimonials .h5-section-tag { color: #8b6914; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+.h5-testimonials h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 300;
+  margin: 0 0 60px;
+}
+.h5-testimonials h2 em { font-style: italic; color: #c4942a; }
+.h5-test-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.h5-test-card {
+  background: #222;
+  padding: 40px;
+}
+.h5-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 60px;
+  color: #8b6914;
+  line-height: 0.5;
+  margin-bottom: 16px;
+  display: block;
+}
+.h5-test-card p {
+  color: #888;
+  font-size: 14px;
+  line-height: 1.8;
+  font-weight: 300;
+  margin: 0 0 28px;
+}
+.h5-author { display: flex; align-items: center; gap: 14px; }
+.h5-author-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #8b6914;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+.h5-author-name { color: #fff; font-weight: 600; font-size: 14px; }
+.h5-author-role { color: #555; font-size: 12px; }
+
+.h5-footer {
+  background: #111;
+  padding: 60px 80px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  border-top: 1px solid rgba(139,105,20,0.2);
+}
+.h5-footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+.h5-footer-logo em { font-style: italic; color: #c4942a; }
+.h5-footer p { color: #555; font-size: 13px; line-height: 1.7; font-weight: 300; }
+.h5-footer h4 { color: rgba(255,255,255,0.4); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+.h5-footer ul { list-style: none; margin: 0; padding: 0; }
+.h5-footer ul li { margin-bottom: 10px; }
+.h5-footer ul li a { color: #555; text-decoration: none; font-size: 13px; font-weight: 300; transition: color 0.2s; }
+.h5-footer ul li a:hover { color: #c4942a; }

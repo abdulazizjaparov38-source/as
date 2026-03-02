@@ -1,0 +1,312 @@
+/* ===== HOME 3 - Kings Burger Black Theme ===== */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap');
+
+.h3-root {
+  font-family: 'Roboto', sans-serif;
+  background: #111;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+.h3-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 80px;
+  background: #000;
+}
+.h3-logo {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 30px;
+  color: #fff;
+  letter-spacing: 3px;
+}
+.h3-logo span { color: #f5c518; }
+.h3-nav-links {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex;
+  gap: 40px;
+}
+.h3-nav-links a {
+  color: #999;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+  letter-spacing: 0.5px;
+}
+.h3-nav-links a:hover { color: #f5c518; }
+.h3-nav-cta {
+  background: #f5c518;
+  color: #000;
+  border: none;
+  padding: 12px 28px;
+  font-family: 'Bebas Neue', cursive;
+  font-size: 16px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.h3-nav-cta:hover { background: #e6b800; transform: translateY(-2px); }
+
+.h3-hero {
+  background: #000;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 80px;
+  gap: 60px;
+  position: relative;
+  overflow: hidden;
+}
+.h3-hero::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(245,197,24,0.2);
+}
+.h3-label {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: #f5c518;
+  display: block;
+  margin-bottom: 16px;
+}
+.h3-hero h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 100px;
+  line-height: 1;
+  margin: 0 0 20px;
+  color: #fff;
+  letter-spacing: 4px;
+}
+.h3-hero h1 em {
+  font-style: normal;
+  color: #f5c518;
+  -webkit-text-stroke: 2px #f5c518;
+}
+.h3-hero p { color: #777; font-size: 15px; line-height: 1.8; margin-bottom: 36px; max-width: 420px; }
+.h3-hero-btns { display: flex; gap: 16px; }
+.h3-btn-gold {
+  background: #f5c518;
+  color: #000;
+  border: none;
+  padding: 16px 40px;
+  font-family: 'Bebas Neue', cursive;
+  font-size: 18px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.h3-btn-gold:hover { background: #e6b800; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(245,197,24,0.3); }
+.h3-btn-border {
+  background: transparent;
+  color: #f5c518;
+  border: 2px solid #f5c518;
+  padding: 16px 40px;
+  font-family: 'Bebas Neue', cursive;
+  font-size: 18px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.h3-btn-border:hover { background: rgba(245,197,24,0.1); }
+.h3-hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.h3-burger-big {
+  font-size: 200px;
+  animation: spin-float 6s ease-in-out infinite;
+  filter: drop-shadow(0 30px 60px rgba(245,197,24,0.2));
+}
+
+.h3-corner-tag {
+  position: absolute;
+  right: 0;
+  top: 20%;
+  background: #f5c518;
+  color: #000;
+  padding: 12px 20px;
+  font-family: 'Bebas Neue', cursive;
+  font-size: 24px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+.h3-corner-tag small { display: block; font-size: 12px; letter-spacing: 1px; }
+
+.h3-menu { padding: 100px 80px; }
+.h3-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 60px;
+}
+.h3-menu-header h2 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 60px;
+  letter-spacing: 4px;
+  margin: 0;
+}
+.h3-menu-header h2 span { color: #f5c518; }
+.h3-view-all {
+  color: #f5c518;
+  background: none;
+  border: 1px solid rgba(245,197,24,0.4);
+  padding: 10px 24px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.h3-view-all:hover { background: rgba(245,197,24,0.1); }
+.h3-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.h3-item-card {
+  background: #1a1a1a;
+  border: 1px solid rgba(255,255,255,0.06);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.h3-item-card:hover {
+  border-color: rgba(245,197,24,0.4);
+  transform: translateY(-4px);
+}
+.h3-item-img {
+  height: 180px;
+  background: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  position: relative;
+}
+.h3-item-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #f5c518;
+  color: #000;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+}
+.h3-item-info { padding: 20px; }
+.h3-item-info h3 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 22px;
+  letter-spacing: 1px;
+  margin: 0 0 6px;
+  color: #fff;
+}
+.h3-item-info p { color: #666; font-size: 13px; margin: 0 0 16px; }
+.h3-item-footer { display: flex; justify-content: space-between; align-items: center; }
+.h3-item-price { font-family: 'Bebas Neue', cursive; font-size: 24px; color: #f5c518; letter-spacing: 1px; }
+.h3-order-mini {
+  background: #f5c518;
+  color: #000;
+  border: none;
+  padding: 8px 16px;
+  font-family: 'Bebas Neue', cursive;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.h3-order-mini:hover { background: #e6b800; }
+
+.h3-offer {
+  background: #f5c518;
+  padding: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 0 0;
+}
+.h3-offer h2 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 64px;
+  color: #000;
+  letter-spacing: 4px;
+  margin: 0 0 8px;
+}
+.h3-offer p { color: rgba(0,0,0,0.7); font-size: 16px; margin-bottom: 24px; }
+.h3-offer-emoji { font-size: 120px; }
+.h3-offer-btn {
+  background: #000;
+  color: #f5c518;
+  border: none;
+  padding: 16px 40px;
+  font-family: 'Bebas Neue', cursive;
+  font-size: 18px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.h3-offer-btn:hover { background: #111; transform: translateY(-2px); }
+
+.h3-how { padding: 100px 80px; background: #0a0a0a; }
+.h3-how h2 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 56px;
+  letter-spacing: 4px;
+  margin: 0 0 60px;
+  text-align: center;
+}
+.h3-how h2 span { color: #f5c518; }
+.h3-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+.h3-step {
+  text-align: center;
+  position: relative;
+}
+.h3-step-num {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 64px;
+  color: rgba(245,197,24,0.15);
+  line-height: 1;
+  display: block;
+}
+.h3-step-icon { font-size: 36px; margin: 8px 0 16px; }
+.h3-step h3 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: #fff;
+  margin: 0 0 8px;
+}
+.h3-step p { color: #666; font-size: 13px; line-height: 1.6; }
+
+
+.h3-footer {
+  background: #000;
+  padding: 60px 80px;
+  border-top: 1px solid rgba(245,197,24,0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.h3-footer-logo {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 28px;
+  letter-spacing: 3px;
+  color: #fff;
+}
+.h3-footer-logo span { color: #f5c518; }
+.h3-footer p { color: #555; font-size: 13px; }
