@@ -1,95 +1,98 @@
-import './Home2.css';
+import { useState } from "react";
+import "./Home2.css";
 
-const Home2 = ({
-  brandName = "BURGER",
-  brandAccent = "WORLD",
-  heroTitle = "TASTE THE",
-  heroTitleAccent = "LEGEND",
-  heroBadge = " 50% OFF First Order",
-  heroSubtext = "Freshly made burgers, crispy fries, and ice-cold shakes delivered to your door in 30 minutes. No compromises on taste.",
-  categories = [
-    {  name: "Burgers", count: "24 items" },
-    {  name: "Pizza", count: "18 items" },
-    { name: "Tacos", count: "12 items" },
-    { name: "Fries", count: "8 items" },
-    { name: "Drinks", count: "20 items" },
-    {  name: "Desserts", count: "15 items" },
-  ],
-  popularItems = [
-    {  badge: "Best Seller", name: "Double Smash Burger", desc: "Two smashed beef patties, cheddar cheese, special sauce, pickles", price: "$13.99" },
-    {  badge: "New", name: "Loaded Cheese Taco", desc: "Crispy shell, seasoned beef, guacamole, pico de gallo, sour cream", price: "$9.99" },
-    {  badge: "Hot Deal", name: "BBQ Meat Feast Pizza", desc: "Slow-cooked BBQ chicken, beef pepperoni, crispy bacon, mozzarella", price: "$18.99" },
-  ],
-  dealTitle = "WEEKEND SPECIAL",
-  dealSubtext = "Get any burger + fries + drink for just $15.99. Only available Friday to Sunday!",
-  dealEmoji = "",
-  footerLinks = {
-    "Company": ["About Us", "Careers", "Press", "Blog"],
-    "Support": ["Contact", "FAQ", "Track Order", "Returns"],
-    "Follow Us": ["Instagram", "Facebook", "Twitter", "TikTok"],
-  }
-}) => {
+const categories = [
+  { emoji: "🍕", name: "Pizza" }, { emoji: "🍔", name: "Burger" },
+  { emoji: "🍗", name: "Chicken" }, { emoji: "🌮", name: "Tacos" },
+  { emoji: "🍜", name: "Noodles" }, { emoji: "🥗", name: "Salad" },
+  { emoji: "🍰", name: "Dessert" }, { emoji: "🥤", name: "Drinks" },
+];
+const promos = [
+  { img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600", tag: "-20% OFF", tagClass: "", title: "Classic Pizza" },
+  { img: "https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=600", tag: "Flat $4", tagClass: "y", title: "Fries Combo" },
+  { img: "https://images.unsplash.com/photo-1536489885071-87983c3e2859?w=600", tag: "HOT 🌶", tagClass: "", title: "BUBBA Burger" },
+];
+const bestSelling = [
+  { img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400", badge: "HOT", cls: "", name: "BBQ Chicken Pizza", price: "$13.99", stars: "★★★★★" },
+  { img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400", badge: "NEW", cls: "g", name: "Smash Burger Deluxe", price: "$11.99", stars: "★★★★☆" },
+  { img: "https://images.unsplash.com/photo-1598103442097-8b74394b95c5?w=400", badge: "HOT", cls: "", name: "Roast Chicken Platter", price: "$16.99", stars: "★★★★★" },
+  { img: "https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=400", badge: "", cls: "", name: "Loaded Fries Basket", price: "$6.99", stars: "★★★★☆" },
+];
+const featured = [
+  { img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=300", name: "Margherita Classic", price: "$12.99" },
+  { img: "https://images.unsplash.com/photo-1596956470007-2bf6095e7e16?w=300", name: "Pepperoni Feast", price: "$14.99" },
+  { img: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=300", name: "Spicy Hot Dog", price: "$7.99" },
+  { img: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=300", name: "Double Stack Burger", price: "$15.99" },
+];
+const blogs = [
+  { img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500", tag: "RECIPE", title: "How to Make the Perfect Wood-Fired Pizza at Home", date: "March 1, 2026 · 5 min read" },
+  { img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500", tag: "TIPS", title: "5 Secrets to a Juicier, Better Homemade Burger", date: "February 22, 2026 · 4 min read" },
+  { img: "https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=500", tag: "HEALTH", title: "Eating Delicious Doesn't Mean Eating Unhealthy", date: "February 14, 2026 · 3 min read" },
+];
+
+export default function Home2() {
+  const [activeCat, setActiveCat] = useState(0);
   return (
-    <div className="h2-root">
-      <nav className="h2-nav">
-        <div className="h2-logo">{brandName}<span>{brandAccent}</span></div>
-        <ul className="h2-nav-links">
-          <li><a href="#">Menu</a></li>
-          <li><a href="#">Deals</a></li>
-          <li><a href="#">Locations</a></li>
-          <li><a href="#">Track Order</a></li>
-        </ul>
-        <div className="h2-nav-right">
-          <button className="h2-cart-btn">🛒 Cart (0)</button>
-          <button className="h2-order-btn">Order Now</button>
-        </div>
-      </nav>
+    <div className="h2-wrap">
 
       <section className="h2-hero">
-        <div className="h2-hero-content">
-          <div className="h2-promo-badge">{heroBadge}</div>
-          <h1>
-            {heroTitle}<br />
-            <span>{heroTitleAccent}</span>
-          </h1>
-          <p>{heroSubtext}</p>
+        <div className="h2-hero-left">
+          <div className="h2-tag-pink"> FREE DELIVERY TODAY</div>
+          <h1>Enjoy Our<br /><span>Delicious</span><br />Meal</h1>
+          <p>Fresh ingredients, bold flavors and fast delivery straight to your door.</p>
           <div className="h2-hero-btns">
-            <button className="h2-btn-white">Order Now 🚀</button>
-            <button className="h2-btn-trans">View Menu</button>
+            <button className="h2-btn-pink">Order Now</button>
+            <button className="h2-btn-ghost">View Menu</button>
+          </div>
+          <div className="h2-hero-stats">
+            <div><strong>500+</strong><span>Menu Items</span></div>
+            <div><strong>4.9</strong><span>Rating</span></div>
+            <div><strong>30min</strong><span>Delivery</span></div>
           </div>
         </div>
-        <div className="h2-hero-img">{dealEmoji}</div>
+        <div className="h2-hero-img" />
       </section>
 
-      <section className="h2-categories">
-        <h2 className="h2-section-title">Explore <span>Categories</span></h2>
-        <p className="h2-section-sub">Find your favorite food from our wide selection of categories</p>
-        <div className="h2-cat-grid">
-          {categories.map((cat, i) => (
-            <div className={`h2-cat-item${i === 0 ? ' active' : ''}`} key={i}>
-              <span className="h2-cat-icon">{cat.icon}</span>
-              <div className="h2-cat-name">{cat.name}</div>
-              <div className="h2-cat-count">{cat.count}</div>
+      <section className="h2-cats">
+        <div className="h2-sec-label">BROWSE BY</div>
+        <div className="h2-sec-title">Our Categories</div>
+        <div className="h2-cat-row">
+          {categories.map((c, i) => (
+            <div key={i} className={`h2-cat-item${activeCat === i ? " active" : ""}`} onClick={() => setActiveCat(i)}>
+              <div className="h2-cat-emoji">{c.emoji}</div>
+              <div className="h2-cat-name">{c.name}</div>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="h2-popular">
-        <h2 className="h2-section-title">Popular <span>Items</span></h2>
-        <p className="h2-section-sub">Our most loved dishes by thousands of happy customers</p>
-        <div className="h2-popular-grid">
-          {popularItems.map((item, i) => (
-            <div className="h2-food-card" key={i}>
-              <div className="h2-food-img">
-                {item.emoji}
-                <span className="h2-food-badge">{item.badge}</span>
+      <div className="h2-promo">
+        {promos.map((p, i) => (
+          <div key={i} className="h2-promo-card" style={{ backgroundImage: `url('${p.img}')` }}>
+            <div className="h2-promo-info">
+              <span className={`h2-pc-tag ${p.tagClass}`}>{p.tag}</span>
+              <h4>{p.title}</h4>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <section className="h2-best">
+        <div className="h2-sec-hdr">
+          <div><div className="h2-sec-label">TOP PICKS</div><div className="h2-sec-title" style={{ marginBottom: 0 }}>Best Selling</div></div>
+          <button className="h2-see-all">See All →</button>
+        </div>
+        <div className="h2-sell-grid">
+          {bestSelling.map((item, i) => (
+            <div className="h2-sell-card" key={i}>
+              <div className="h2-sell-img" style={{ backgroundImage: `url('${item.img}')` }}>
+                {item.badge && <span className={`h2-badge ${item.cls}`}>{item.badge}</span>}
               </div>
-              <div className="h2-food-info">
-                <h3>{item.name}</h3>
-                <p>{item.desc}</p>
-                <div className="h2-food-footer">
-                  <span className="h2-price">{item.price}</span>
+              <div className="h2-sell-info">
+                <h4>{item.name}</h4>
+                <div className="h2-sell-meta">
+                  <span className="h2-sell-price">{item.price}</span>
+                  <span className="h2-sell-stars">{item.stars}</span>
                   <button className="h2-add-btn">+</button>
                 </div>
               </div>
@@ -98,33 +101,78 @@ const Home2 = ({
         </div>
       </section>
 
-      <div className="h2-deal">
-        <div className="h2-deal-content">
-          <h2>{dealTitle}</h2>
-          <p>{dealSubtext}</p>
-          <button className="h2-deal-btn">Grab the Deal →</button>
+ 
+      <section className="h2-special">
+        <div className="h2-special-img" />
+        <div>
+          <div className="h2-badge-y">⚡ SPECIAL OFFER TODAY</div>
+          <h2>Juicy Handmade<br />Burger For You</h2>
+          <p>Our signature handcrafted burger made fresh with premium beef patty, crispy lettuce and our secret house sauce.</p>
+          <div className="h2-big-price">$8.99 <small>$14.99</small></div>
+          <button className="h2-btn-pink">Add to Cart 🛒</button>
         </div>
-        <div className="h2-deal-emoji">{dealEmoji}</div>
-      </div>
+      </section>
+
+      <section className="h2-couple">
+        <div className="h2-couple-img" />
+        <div>
+          <div className="h2-tag-p">HEALTHY & FRESH</div>
+          <h2>Taste the Happiness<br />With Every Bite</h2>
+          <p>We believe food is more than fuel — it's joy, connection, and memory. Every dish prepared fresh daily.</p>
+          <div className="h2-features">
+            <div className="h2-fi"><div className="h2-dot" /> Fresh ingredients, zero preservatives</div>
+            <div className="h2-fi"><div className="h2-dot" /> Delivery in under 30 minutes</div>
+            <div className="h2-fi"><div className="h2-dot" /> Customizable meals for every diet</div>
+          </div>
+          <button className="h2-btn-pink">Learn More</button>
+        </div>
+      </section>
+
+      <section className="h2-feat">
+        <div className="h2-sec-hdr">
+          <div><div className="h2-sec-label">HANDPICKED</div><div className="h2-sec-title" style={{ marginBottom: 0 }}>Featured Products</div></div>
+          <button className="h2-see-all">See All →</button>
+        </div>
+        <div className="h2-feat-grid">
+          {featured.map((f, i) => (
+            <div className="h2-feat-card" key={i}>
+              <div className="h2-feat-img" style={{ backgroundImage: `url('${f.img}')` }} />
+              <h4>{f.name}</h4>
+              <div className="h2-feat-price">{f.price}</div>
+              <button className="h2-feat-btn">Add to Cart</button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="h2-blog">
+        <div className="h2-sec-hdr">
+          <div><div className="h2-sec-label">LATEST</div><div className="h2-sec-title" style={{ marginBottom: 0 }}>News & Recipes</div></div>
+          <button className="h2-see-all">See All →</button>
+        </div>
+        <div className="h2-blog-grid">
+          {blogs.map((b, i) => (
+            <div className="h2-blog-card" key={i}>
+              <div className="h2-blog-img" style={{ backgroundImage: `url('${b.img}')` }} />
+              <div className="h2-blog-info">
+                <span className="h2-blog-tag">{b.tag}</span>
+                <h4>{b.title}</h4>
+                <div className="h2-blog-date">{b.date}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <footer className="h2-footer">
-        <div>
-          <div className="h2-footer-logo">{brandName}<span>{brandAccent}</span></div>
-          <p>The best fast food experience, delivered right to your door. Fresh ingredients, bold flavors, unbeatable prices.</p>
+        <div className="h2-footer-grid">
+          <div className="h2-fc"><div className="h2-flogo">🍔 FoodDay</div><p>Fresh, fast, and delicious. Delivered in 30 minutes.</p></div>
+          <div className="h2-fc"><h4>Food</h4><ul><li>Pizza</li><li>Burgers</li><li>Chicken</li><li>Desserts</li></ul></div>
+          <div className="h2-fc"><h4>More</h4><ul><li>About Us</li><li>Blog</li><li>Careers</li><li>Contact</li></ul></div>
+          <div className="h2-fc"><h4>Follow Us</h4><p>@foodday · Instagram · Facebook · TikTok</p></div>
         </div>
-        {Object.entries(footerLinks).map(([heading, links]) => (
-          <div key={heading}>
-            <h4>{heading}</h4>
-            <ul>
-              {links.map(link => (
-                <li key={link}><a href="#">{link}</a></li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div className="h2-footer-bottom">© 2026 FoodDay. All rights reserved.</div>
       </footer>
     </div>
   );
-};
-
-export default Home2;
+}
